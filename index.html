@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A collection of practical business and finance calculators.">
+  <title>Business Tools</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="brand-mark">B</span> Business Tools</div>
+    <span class="status">Open-source utilities</span>
+  </header>
+  <main>
+    <section class="hero">
+      <p class="eyebrow">SIMPLE · USEFUL · FREE</p>
+      <h1>Small tools.<br><span>Better decisions.</span></h1>
+      <p class="intro">Practical calculators for everyday business and personal finance.</p>
+    </section>
+
+    <section class="tools-grid">
+      <article class="tool-card">
+        <div class="tool-icon">%</div>
+        <h2>Profit margin</h2>
+        <p>Calculate profit, margin and markup from a cost and selling price.</p>
+        <label for="cost">Cost (€)</label>
+        <input id="cost" type="number" min="0" step="0.01" value="50">
+        <label for="selling">Selling price (€)</label>
+        <input id="selling" type="number" min="0" step="0.01" value="80">
+        <div class="result" aria-live="polite">
+          <div><small>Profit</small><strong id="profit">€30.00</strong></div>
+          <div><small>Margin</small><strong id="margin">37.5%</strong></div>
+          <div><small>Markup</small><strong id="markup">60.0%</strong></div>
+        </div>
+      </article>
+
+      <article class="tool-card">
+        <div class="tool-icon">↔</div>
+        <h2>Currency converter</h2>
+        <p>Convert using a rate you enter. This tool does not fetch live exchange rates.</p>
+        <label for="amount">Amount</label>
+        <input id="amount" type="number" min="0" step="0.01" value="100">
+        <div class="split">
+          <div><label for="from">From</label><select id="from"><option>EUR</option><option>USD</option><option>GBP</option><option>JPY</option><option>AUD</option></select></div>
+          <div><label for="to">To</label><select id="to"><option>USD</option><option>EUR</option><option>GBP</option><option>JPY</option><option>AUD</option></select></div>
+        </div>
+        <label for="rate">Rate (1 <span id="rateFrom">EUR</span> = ? <span id="rateTo">USD</span>)</label>
+        <input id="rate" type="number" min="0" step="0.0001" value="1.08">
+        <div class="result single"><div><small>Converted amount</small><strong id="converted">108.00 USD</strong></div></div>
+      </article>
+
+      <article class="tool-card">
+        <div class="tool-icon">↗</div>
+        <h2>Investment return</h2>
+        <p>Estimate compound growth with a starting balance and annual return.</p>
+        <label for="principal">Starting capital (€)</label>
+        <input id="principal" type="number" min="0" step="100" value="10000">
+        <div class="split">
+          <div><label for="annual">Annual return (%)</label><input id="annual" type="number" step="0.1" value="7"></div>
+          <div><label for="years">Years</label><input id="years" type="number" min="0" max="100" step="1" value="10"></div>
+        </div>
+        <div class="result single"><div><small>Estimated future value</small><strong id="future">€19,671.51</strong></div></div>
+        <p class="disclaimer">Illustration only. Returns are not guaranteed and taxes or fees are not included.</p>
+      </article>
+    </section>
+  </main>
+  <footer>Made for practical everyday calculations · <a href="https://github.com/" target="_blank" rel="noreferrer">GitHub</a></footer>
+  <script src="app.js"></script>
+</body>
+</html>
