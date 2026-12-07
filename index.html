@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Practical business calculators with transparent assumptions and local processing." />
+  <title>Business Tools — Small tools. Clearer decisions.</title>
+  <link rel="stylesheet" href="./src/style.css" />
+</head>
+<body>
+  <a class="skip" href="#workspace">Skip to calculator</a>
+  <aside class="sidebar">
+    <a class="brand" href="#margin"><span class="brand-mark" aria-hidden="true">bt.</span><span>Business Tools<small>OPEN TOOLKIT</small></span></a>
+    <p class="nav-title">WORKSPACE</p>
+    <nav aria-label="Calculators" id="nav"></nav>
+    <div class="sidebar-note"><span class="status-dot"></span> Local calculations<br/><small>No account or live exchange feed required.</small></div>
+  </aside>
+  <main id="workspace">
+    <header class="topbar"><span>Workspace / <span id="breadcrumb">Business</span></span><a href="https://github.com/Natcho77/Business-tools" rel="noopener noreferrer">Source code ↗</a></header>
+    <section class="intro"><p class="eyebrow">FREE &amp; OPEN SOURCE · v0.1</p><h1>Small tools.<br/> <em>Clearer decisions.</em></h1><p>Make everyday business calculations with transparent formulas and no signup.</p></section>
+    <div id="toolcards" class="toolcards" aria-label="Available calculators"></div>
+    <section class="workspace" aria-labelledby="tool-title">
+      <div class="sectionhead"><div><p class="eyebrow" id="tool-category"></p><h2 id="tool-title"></h2><p id="tool-description"></p></div><button type="button" class="secondary" id="reset">Reset inputs</button></div>
+      <div class="calculator-grid"><form id="fields" novalidate></form><section class="results" aria-labelledby="result-heading"><p class="eyebrow" id="result-heading">RESULTS</p><div id="output" role="status" aria-live="polite" aria-atomic="true"></div><button type="button" class="secondary" id="copy" disabled>Copy results</button><button type="button" class="secondary" id="export" hidden>Download CSV</button><p id="feedback" role="status" class="fine"></p></section></div>
+      <details class="method"><summary>Formula &amp; assumptions</summary><p id="formula"></p></details>
+    </section>
+    <footer>Business Tools · Calculations are illustrative, not accounting or investment advice. <span>Inputs are not saved after reload.</span></footer>
+  </main>
+  <script type="module" src="./src/main.ts"></script>
+</body>
+</html>

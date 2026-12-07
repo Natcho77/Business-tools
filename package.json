@@ -1,0 +1,21 @@
+{
+  "name": "business-tools",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Browser-based calculators for independent professionals and small businesses",
+  "engines": { "node": ">=22.12.0" },
+  "scripts": {
+    "dev": "vite",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "build": "tsc --noEmit && vite build --base=./",
+    "preview": "vite preview"
+  },
+  "devDependencies": {
+    "typescript": "~5.8.3",
+    "vite": "~6.4.6",
+    "vitest": "^3.2.0"
+  }
+}
