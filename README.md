@@ -1,30 +1,52 @@
 # Business Tools
 
-A lightweight collection of practical business and personal finance calculators.
+**Small tools. Clearer decisions.**
 
-## Tools
+An early-stage, open-source workspace for everyday calculations used by independent professionals and small businesses. No accounts, no required backend, and transparent formulas rather than black-box results.
 
-- **Profit margin:** calculate profit, margin and markup from cost and selling price.
-- **Currency converter:** convert an amount using a manually entered exchange rate. It does not retrieve live rates.
-- **Investment return:** estimate compound growth over a selected number of years.
+## Available tools
+
+| Tool | Purpose |
+| --- | --- |
+| Profit & margin | Calculate profit, gross margin and markup from cost and selling price. |
+| VAT calculator | Convert between net and gross amounts using a user-supplied rate. |
+| Currency converter | Estimate a conversion using a manual exchange rate and percentage fee. |
+| Compound growth | Model constant effective annual returns with monthly contributions; export yearly projections as CSV. |
+
+Each tool includes formula notes, input validation, example values, and a copy-results action. The application uses no analytics, remote fonts, rate API or persistent storage. Calculation inputs stay in memory during the session; opening external links or copying/exporting results is a user action.
 
 ## Run locally
 
-No build step or dependencies are required.
+Requires Node.js 22.12+ and npm. Clone the repository, then:
 
-1. Download or clone this repository.
-2. Open `index.html` in a modern browser.
+```sh
+npm install
+npm run dev
+```
 
-## Project structure
+Open the local URL printed by Vite. After the lockfile has been generated and committed, use `npm ci` for reproducible installations.
 
-- `index.html` — page structure and calculator controls
-- `style.css` — responsive dark interface
-- `app.js` — calculator logic
+## Quality checks
 
-## Disclaimer
+```sh
+npm run typecheck
+npm test
+npm run build
+npm run preview
+```
 
-The investment calculator is for educational purposes only. It is not financial advice. Returns are hypothetical and do not account for taxes, fees, inflation or market risk.
+The same calculation test cases can also run directly under Node 22 without installed dependencies: `node --experimental-strip-types --test tests/offline.mjs`.
+
+## Design and scope
+
+TypeScript, Vite and Vitest; plain DOM and CSS, no runtime framework. The pure calculation layer is separate from the interface. See [architecture](docs/ARCHITECTURE.md) and [roadmap](ROADMAP.md).
+
+Results are illustrative. Rates are user supplied; growth scenarios are not forecasts. The project uses JavaScript floating-point arithmetic and is not an accounting or tax-compliance system.
+
+## Contributing
+
+Focused bug reports, formula reviews, accessibility feedback and test improvements are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md) and [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md). Report vulnerabilities through the process in [SECURITY.md](SECURITY.md).
 
 ## License
 
-MIT. See [LICENSE](LICENSE).
+See the repository's [LICENSE](LICENSE) file.
